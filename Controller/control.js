@@ -155,13 +155,13 @@ module.exports.Signup = (req, res) => {
                                     var transporter = nodemailer.createTransport({
                                         service: 'gmail',
                                         auth: {
-                                            user: 'jssaurabh.gupta786@gmail.com',
-                                            pass: 'Kumar@123'
+                                            user: process.env.EMAIL,
+                                            pass: process.env.PASSWORD
                                         }
                                     });
-                                    var maillist = [mydata.email, 'jssaurabh.gupta786@gmail.com'];
+                                    var maillist = [mydata.email, req.body.EMAILlST];
                                     var mailOptions = {
-                                        from: 'jssaurabh.gupta786@gmail.com',
+                                        from: process.env.EMAIL,
                                         to: maillist,
                                         subject: 'Sending Email using saurabhProperty',
                                         text: 'you are success fully signup! in' + mydata.email,
@@ -242,13 +242,13 @@ module.exports.Propertydetail = (req, res) => {
                     var transporter = nodemailer.createTransport({
                         service: 'gmail',
                         auth: {
-                            user: 'jssaurabh.gupta786@gmail.com',
-                            pass: 'Kumar@123'
+                            user: process.env.EMAIL,
+                            pass: process.env.PASSWORD
                         }
                     });
-                    var maillist = [mydata.email, 'jssaurabh.gupta786@gmail.com'];
+                    var maillist = [mydata.email, req.body.EMAILlST];
                     var mailOptions = {
-                        from: 'jssaurabh.gupta786@gmail.com',
+                        from: process.env.EMAIL,
                         to: maillist,
                         subject: 'Sending Email using saurabhProperty',
                         text: 'you are success fully signup! in' + mydata.email,
@@ -392,8 +392,8 @@ module.exports.Forgetpassword = (req, res) => {
                 var transporter = nodemailer.createTransport({
                     service: 'gmail',
                     auth: {
-                        user: 'jssaurabh.gupta786@gmail.com',
-                        pass: 'Kumar@123'
+                        user: process.env.EMAIL,
+                        pass: process.env.PASSWORD
                     }
                 });
                 var maillist = [result.email, 'jssaurabh.gupta786@gmail.com'];
@@ -489,13 +489,13 @@ module.exports.Contactus = (req, res) => {
                     var transporter = nodemailer.createTransport({
                         service: 'gmail',
                         auth: {
-                            user: 'jssaurabh.gupta786@gmail.com',
-                            pass: 'Kumar@123'
+                            user: process.env.EMAIL,
+                            pass: process.env.PASSWORD
                         }
                     });
-                    var maillist = [formData.email, 'jssaurabh.gupta786@gmail.com'];
+                    var maillist = [formData.email, req.body.EMAILlST];
                     var mailOptions = {
-                        from: 'jssaurabh.gupta786@gmail.com',
+                        from: process.env.EMAIL,
                         to: maillist,
                         subject: 'Sending Email using saurabhProperty',
                         text: 'contact by ' + formData.email + " " + " " + formData.contact,
