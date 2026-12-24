@@ -4,8 +4,8 @@ const app=express();
 var mongoose = require('mongoose');
 
 //Set up default mongoose connection
-//var mongoDB = 'mongodb://localhost/my_database';
-mongoose.connect("mongodb://localhost/propertydatabase", { useNewUrlParser: true });
+
+mongoose.connect("process.env.DATABASEURL", { useNewUrlParser: true });
 //mongoose.connect(mongoDB);
 // Get Mongoose to use the global promise library
 mongoose.Promise = global.Promise;
