@@ -26,7 +26,7 @@ app.use(bodyParser.json());
 //app.use(express.static(path.join(__dirname, '../public/uploads/')));
 app.use(cookieParser())
 app.use(session({
-    secret: 'djhxcvxfgshjfgjhgsjhfgakjeauytsdfy', // a secret key you can write your own 
+    secret: process.env.SCERETE, // a secret key you can write your own 
     resave: false,
     saveUninitialized: true
   }));
